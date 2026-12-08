@@ -367,7 +367,7 @@ def head(title, desc, path, ld, page):
 
 
 MENU = [("/studyo/", "Stüdyo", "Yaklaşım ve ekip", "ic-mimarlik"),
-        ("/hizmetler/", "Hizmetler", "Tasarımdan anahtar teslime", "eskiz"),
+        ("/hizmetler/", "Hizmetler", "Tasarım, inşaat, tadilat, fuar standı", "eskiz"),
         ("/projeler/", "Projeler", "Seçili işler", "insaat-anahtar-teslim"),
         ("/blog/", "Blog", "Rehberler ve notlar", "proje-ve-ruhsat"),
         ("/cizim-masasi/", "Çizim masası", "Planınızı çizin", "eskiz"),
@@ -624,12 +624,24 @@ def page_studyo():
 
 
 DETAY = {"insaat-anahtar-teslim": "anahtar-teslim-insaat"}
+# Hizmetler sayfasında ana dört hizmetin ardından gelen bloklar (ana sayfa düzeni dört hizmetle kalır)
+EK_HIZMETLER = [
+    ("TAD", "Tadilat ve renovasyon", "tadilat-renovasyon",
+     "Komple daire yenileme, banyo ve mutfak tadilatı, tesisat ve elektrik.",
+     "Tadilatı önce çizer, malzemeyi söküme başlamadan seçer ve sipariş ederiz. Eski binalarda tesisatı, elektriği ve su yalıtımını kaplamalardan önce yeniler; işi kalem kalem yazılı bir takvimle, kendi ekibimizle anahtar teslim yaparız.",
+     ["Komple daire yenileme", "Banyo tadilatı", "Mutfak yenileme", "Tesisat ve elektrik", "Zemin, duvar ve tavan", "Kapı ve doğrama"], "ic-mimarlik"),
+    ("FUA", "Fuar standı", "fuar-standi",
+     "Ahşap, modüler ve çift katlı fuar standı tasarımı ve yapımı.",
+     "Fuar standını bir yapı gibi ele alırız: plan, cephe, ışık ve malzeme. Tasarımı yapan ekip standı atölyede hazırlar, fuar alanında kurar ve fuar bitince söker. Eylül–Aralık 2026 arasında Türkiye ve Avrupa'daki fuarlarda toplam 1.625 m² stant kurduk: Avrupa'da 1.300 m², İstanbul'da 325 m².",
+     ["Stant tasarımı ve 3B", "Çift katlı stant", "Ahşap ve modüler üretim", "Grafik ve baskı", "Aydınlatma", "Kurulum ve söküm"], "fuar-standi"),
+]
 
 
 def page_hizmetler():
+    tum = [h + (h[2],) for h in HIZMETLER] + EK_HIZMETLER
     svc_ld = [{"@type": "Service", "@id": f"{SITE}/hizmetler/#{slug}", "name": ad, "description": uzun,
                "provider": {"@id": f"{SITE}/#firma"}, "areaServed": {"@type": "Country", "name": "Türkiye"}}
-              for code, ad, slug, kisa, uzun, _ in HIZMETLER]
+              for code, ad, slug, kisa, uzun, _, _ in tum]
     katalog = {"@type": "OfferCatalog", "@id": f"{SITE}/hizmetler/#alanlar", "name": "Uzmanlık alanları",
               "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": a, "description": b,
                                    "provider": {"@id": f"{SITE}/#firma"}}} for a, b in ALANLAR]}
@@ -638,7 +650,7 @@ def page_hizmetler():
                         for i, (a, b) in enumerate(ALANLAR))
     blocks = "\n".join(f"""  <article class="svc{' rev' if i % 2 else ''}" id="{slug}">
     <div class="svc-text" data-r>
-      <p class="label">{i + 1:02d} / {len(HIZMETLER):02d}</p>
+      <p class="label">{i + 1:02d} / {len(tum):02d}</p>
       <h2>{ad}</h2>
       <p>{uzun}</p>
       <dl class="meta">
@@ -646,17 +658,17 @@ def page_hizmetler():
       </dl>
       <p class="links"><a class="go" href="/hizmetler/{DETAY.get(slug, slug)}/">{ad} ayrıntıları</a></p>
     </div>
-    {frame(slug, "", "0.06")}
-  </article>""" for i, (code, ad, slug, kisa, uzun, items) in enumerate(HIZMETLER))
+    {frame(cz, "", "0.06")}
+  </article>""" for i, (code, ad, slug, kisa, uzun, items, cz) in enumerate(tum))
     return head("Hizmetler: mimari tasarım, iç mimarlık, ruhsat ve anahtar teslim inşaat | Dimart Mimarlık",
                 "Dimart Mimarlık hizmetleri: mimari tasarım, iç mimarlık, ev ve daire tadilatı, proje ve ruhsat, anahtar teslim villa ve konut inşaatı, fuar standı tasarımı ve yapımı.",
                 "hizmetler/", ld, "hizmetler") + f"""  <section class="page-hero">
     {crumbs("Hizmetler")}
     <h1 data-r>Bir çizgiden <span class="y">bitmiş yapıya.</span></h1>
-    <p class="lead" data-r>İstanbul merkezli ekibimizle mimari tasarım, iç mimarlık, proje ve ruhsat, inşaat ve anahtar teslim uygulama. İhtiyacınız olan aşamayı ya da tüm süreci üstleniyoruz.</p>
+    <p class="lead" data-r>İstanbul merkezli ekibimizle mimari tasarım, iç mimarlık, proje ve ruhsat, inşaat ve anahtar teslim uygulama, tadilat ve fuar standı. İhtiyacınız olan aşamayı ya da tüm süreci üstleniyoruz.</p>
   </section>
 {blocks}
-{hizmet_sayfa_listesi()}  <section class="areas" aria-labelledby="alanlar">
+  <section class="areas" aria-labelledby="alanlar">
     <div class="sec-head" data-r><h2 class="label" id="alanlar">Uzmanlık alanları</h2><p class="h">En çok yaptığımız işler</p></div>
     <ol>
 {alanlar}
