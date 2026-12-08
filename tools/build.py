@@ -7,6 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from blog import YAZILAR  # noqa: E402
 from bolge import BOLGELER, DIGER  # noqa: E402
+from hizmet import HIZMET_SAYFALARI  # noqa: E402
 from projeler import GENISLIKLER, VITRIN, PROJELER as PROJE_FOTO  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent / "public"
@@ -40,6 +41,8 @@ ESLER = [
     {"tr": "iletisim/", "en": "en/contact/", "nl": "nl/contact/"},
     {"tr": "kvkk/", "en": "en/privacy/", "nl": "nl/privacy/"},
 ]
+HIZMET_YOL = {"tr": "hizmetler/", "en": "en/services/", "nl": "nl/diensten/"}
+ESLER += [{d: f"{HIZMET_YOL[d]}{_h.get(d, {}).get('slug', _h['slug'])}/" for d in ("tr", "en", "nl")} for _h in HIZMET_SAYFALARI if "en" in _h]
 ESLER += [{"tr": f"projeler/{_p['slug']}/", "en": f"en/projects/{_p['slug']}/", "nl": f"nl/projecten/{_p['slug']}/"}
           for _p in PROJE_FOTO]
 
@@ -123,7 +126,8 @@ ORG = {
     "knowsAbout": ["Mimari tasarım", "İç mimarlık", "Mimari proje", "İnşaat ruhsatı", "Konut inşaatı",
                    "Villa inşaatı", "Müstakil ev inşaatı", "Anahtar teslim inşaat", "Tadilat ve renovasyon",
                    "Ev ve daire tadilatı", "Mutfak ve banyo yenileme", "Ofis iç mimarisi",
-                   "Mağaza, kafe ve restoran tasarımı", "Cephe yenileme"],
+                   "Mağaza, kafe ve restoran tasarımı", "Cephe yenileme", "Fuar standı tasarımı ve yapımı",
+                   "Çift katlı fuar standı", "Yapı kullanma izni (iskân)"],
 }
 
 HIZMETLER = [
@@ -237,6 +241,18 @@ CIZIMLER = {
       <path pathLength="1" class="ln t" d="M40 62 V44 H360 V62"/>
       <rect class="sq" x="73" y="62" width="8" height="8"/>
       <text x="364" y="290">+3.00</text>""", "0 0 400 500"),
+    "fuar-standi": ("mese", "Stant görünüşü · 1:50", "Üst katı ve karşılama tezgahı olan çift katlı bir fuar standının görünüş çizimi", """
+      <path pathLength="1" class="ln" d="M20 430 H380"/>
+      <path pathLength="1" class="ln" d="M40 420 H360 V430 M40 420 V430"/>
+      <path pathLength="1" class="ln" d="M40 150 H360 V176 H40 Z"/>
+      <path pathLength="1" class="ln" d="M58 420 V176 M72 420 V176 M328 420 V176 M342 420 V176"/>
+      <path pathLength="1" class="ln" d="M72 262 H328 V274 H72 Z"/>
+      <path pathLength="1" class="ln t" d="M72 262 V222 H328 V262 M110 262 V222 M150 262 V222 M190 262 V222 M230 262 V222 M270 262 V222 M310 262 V222"/>
+      <path pathLength="1" class="ln t" d="M92 420 L160 274 M92 420 H104 V405 H111 V390 H118 V375 H125 V360 H132 V345 H139 V330 H146 V315 H153 V300 H160 V274"/>
+      <path pathLength="1" class="ln" d="M226 420 V362 H306 V420 M220 362 H312"/>
+      <path pathLength="1" class="ln t" d="M180 420 V300 H212 V420 M90 186 L84 198 M150 186 L144 198 M250 186 L256 198 M310 186 L316 198 M150 176 V186 M250 176 V186 M90 176 V186 M310 176 V186"/>
+      <rect class="sq" x="196" y="159" width="8" height="8"/>
+      <text x="200" y="462" text-anchor="middle">12.00</text>""", "0 0 400 500"),
 }
 
 
@@ -478,6 +494,7 @@ CIZIMLER_EN = {
     "proje-ve-ruhsat": ("Ground floor plan · 1:50", "Ground floor plan drawing of a house"),
     "insaat-anahtar-teslim": ("Section A-A · 1:100", "Building section showing slabs, columns and a staircase"),
     "eskiz": ("Sketch · axonometric", "Axonometric sketch of a house with a cantilevered upper floor"),
+    "fuar-standi": ("Stand elevation · 1:50", "Elevation drawing of a double-deck exhibition stand with an upper floor and reception counter"),
 }
 
 
@@ -487,6 +504,7 @@ CIZIMLER_NL = {
     "proje-ve-ruhsat": ("Plattegrond begane grond · 1:50", "Plattegrond van de begane grond van een woning"),
     "insaat-anahtar-teslim": ("Doorsnede A-A · 1:100", "Doorsnede met vloeren, kolommen en een trap"),
     "eskiz": ("Schets · axonometrie", "Axonometrische schets van een woning met een uitkragende verdieping"),
+    "fuar-standi": ("Standaanzicht · 1:50", "Aanzicht van een dubbeldeks beursstand met bovenverdieping en balie"),
 }
 
 
@@ -605,6 +623,9 @@ def page_studyo():
 """ + footer()
 
 
+DETAY = {"insaat-anahtar-teslim": "anahtar-teslim-insaat"}
+
+
 def page_hizmetler():
     svc_ld = [{"@type": "Service", "@id": f"{SITE}/hizmetler/#{slug}", "name": ad, "description": uzun,
                "provider": {"@id": f"{SITE}/#firma"}, "areaServed": {"@type": "Country", "name": "Türkiye"}}
@@ -623,18 +644,19 @@ def page_hizmetler():
       <dl class="meta">
         <div><dt>kapsam</dt><dd>{' · '.join(items)}</dd></div>
       </dl>
+      <p class="links"><a class="go" href="/hizmetler/{DETAY.get(slug, slug)}/">{ad} ayrıntıları</a></p>
     </div>
     {frame(slug, "", "0.06")}
   </article>""" for i, (code, ad, slug, kisa, uzun, items) in enumerate(HIZMETLER))
     return head("Hizmetler: mimari tasarım, iç mimarlık, ruhsat ve anahtar teslim inşaat | Dimart Mimarlık",
-                "Dimart Mimarlık hizmetleri: mimari tasarım, iç mimarlık, villa ve konut inşaatı, ev tadilatı ve renovasyon, ofis ve mağaza tasarımı, proje ve ruhsat, anahtar teslim uygulama.",
+                "Dimart Mimarlık hizmetleri: mimari tasarım, iç mimarlık, ev ve daire tadilatı, proje ve ruhsat, anahtar teslim villa ve konut inşaatı, fuar standı tasarımı ve yapımı.",
                 "hizmetler/", ld, "hizmetler") + f"""  <section class="page-hero">
     {crumbs("Hizmetler")}
     <h1 data-r>Bir çizgiden <span class="y">bitmiş yapıya.</span></h1>
     <p class="lead" data-r>İstanbul merkezli ekibimizle mimari tasarım, iç mimarlık, proje ve ruhsat, inşaat ve anahtar teslim uygulama. İhtiyacınız olan aşamayı ya da tüm süreci üstleniyoruz.</p>
   </section>
 {blocks}
-  <section class="areas" aria-labelledby="alanlar">
+{hizmet_sayfa_listesi()}  <section class="areas" aria-labelledby="alanlar">
     <div class="sec-head" data-r><h2 class="label" id="alanlar">Uzmanlık alanları</h2><p class="h">En çok yaptığımız işler</p></div>
     <ol>
 {alanlar}
@@ -654,6 +676,160 @@ def page_hizmetler():
     </div>
   </section>
 """ + footer()
+
+
+HIZMET_M = {
+    "tr": {"ana": "Ana sayfa", "hiz": "Hizmetler", "kisaca": "Kısaca", "ne": "Neler yapıyoruz", "ne_h": "Hizmetin kapsamı",
+           "surec": "Süreç", "surec_h": "Adım adım", "fiyat": "Fiyatı ne belirler?", "fiyat_h": "Teklifi etkileyen kalemler",
+           "fiyat_p": "Keşiften sonra iş kalemlerini, malzemeyi ve süreyi ayrı ayrı yazan bir teklif hazırlıyoruz. Teklifi en çok şunlar etkiler:",
+           "proje": "Projelerden", "proje_h": "Bu hizmetle yaptıklarımız", "tum": "Tüm projeler", "yazi": "Okumak isteyebilirsiniz", "sss": "Sık sorulan sorular",
+           "sss_h": "Merak edilenler", "cta_l": "Projenizi konuşalım", "cta_h": "Önce yerinde görelim",
+           "cta_p": "Arayın ya da yazın; ihtiyacınızı ve bütçenizi dinleyip size kapsam ve takvim önerelim.", "ara": "Hemen arayın", "il": "İletişim",
+           "diger": "Diğer hizmetler", "git": "Projeye git"},
+    "en": {"ana": "Home", "hiz": "Services", "kisaca": "In short", "ne": "What we do", "ne_h": "Scope of the service",
+           "surec": "Process", "surec_h": "Step by step", "fiyat": "What sets the price?", "fiyat_h": "What affects the proposal",
+           "fiyat_p": "After a visit we send a proposal listing work items, materials and time separately. The main factors:",
+           "proje": "From our projects", "proje_h": "Work in this field", "tum": "All projects", "yazi": "Further reading", "sss": "Frequently asked questions",
+           "sss_h": "Good to know", "cta_l": "Talk to us", "cta_h": "Let us see it first",
+           "cta_p": "Call or write; we listen to your needs and budget and propose a scope and schedule.", "ara": "Call now", "il": "Contact",
+           "diger": "Other services", "git": "View project"},
+    "nl": {"ana": "Home", "hiz": "Diensten", "kisaca": "In het kort", "ne": "Wat we doen", "ne_h": "Omvang van de dienst",
+           "surec": "Werkwijze", "surec_h": "Stap voor stap", "fiyat": "Wat bepaalt de prijs?", "fiyat_h": "Wat de offerte beïnvloedt",
+           "fiyat_p": "Na een bezoek ontvangt u een offerte met werkzaamheden, materialen en tijd apart vermeld. De belangrijkste factoren:",
+           "proje": "Uit onze projecten", "proje_h": "Werk op dit gebied", "tum": "Alle projecten", "yazi": "Verder lezen", "sss": "Veelgestelde vragen",
+           "sss_h": "Goed om te weten", "cta_l": "Laten we praten", "cta_h": "Eerst ter plaatse kijken",
+           "cta_p": "Bel of mail; we luisteren naar uw wensen en budget en stellen een aanpak en planning voor.", "ara": "Bel direct", "il": "Contact",
+           "diger": "Andere diensten", "git": "Bekijk project"},
+}
+
+
+def hizmet_metin(h, lang):
+    """Sayfanın o dildeki alanları (TR ana sözlük, EN/NL alt sözlükler)."""
+    return h if lang == "tr" else {**h, **h[lang]}
+
+
+HL_M = {"tr": ("Hizmet sayfaları", "Her hizmet ayrıntılı"), "en": ("Service pages", "In detail"), "nl": ("Dienstpagina's", "In detail")}
+
+
+def hizmet_sayfa_listesi(lang="tr"):
+    hs = [x for x in HIZMET_SAYFALARI if lang == "tr" or lang in x]
+    lis = "\n".join(f'''      <li data-r style="--d:{k % 3}"><a href="/{HIZMET_YOL[lang]}{hizmet_metin(x, lang)['slug']}/"><span class="n">{k + 1:02d}</span><h3>{hizmet_metin(x, lang)['ad']}</h3><p>{hizmet_metin(x, lang)['lead'].split('. ')[0]}.</p></a></li>'''
+                    for k, x in enumerate(hs))
+    a, b = HL_M[lang]
+    return f"""  <section class="areas bolge-liste" aria-labelledby="hsayfa">
+    <div class="sec-head" data-r><h2 class="label" id="hsayfa">{a}</h2><p class="h">{b}</p></div>
+    <ol>
+{lis}
+    </ol>
+  </section>
+"""
+
+
+def page_hizmet(h0, lang="tr"):
+    h = hizmet_metin(h0, lang)
+    hm = HIZMET_M[lang]
+    i = DIL_I[lang]
+    yol = f"{HIZMET_YOL[lang]}{h['slug']}/"
+    url = f"{SITE}/{yol}"
+    ana = ESLER[0][lang]
+    ld = [ORG, crumbs_ld([(hm["ana"], ana), (hm["hiz"], HIZMET_YOL[lang]), (h["ad"], yol)]),
+          {"@type": "Service", "@id": f"{url}#hizmet", "name": h["ad"], "serviceType": h["ad"], "description": h["ozet"],
+           "url": url, "provider": {"@id": f"{SITE}/#firma"}, "areaServed": ORG["areaServed"],
+           "hasOfferCatalog": {"@type": "OfferCatalog", "name": h["ad"], "itemListElement": [
+               {"@type": "Offer", "itemOffered": {"@type": "Service", "name": a, "description": b}} for a, b in h["isler"]]}},
+          faq_ld(h["sss"])]
+    meta = "\n".join(f"      <div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in h["meta"])
+    giris = "\n".join(f"      <p>{p}</p>" for p in h["giris"])
+    isler = "\n".join(f'      <li data-r style="--d:{k % 2}"><span class="n">{k + 1:02d}</span><h3>{a}</h3><p>{t}</p></li>'
+                      for k, (a, t) in enumerate(h["isler"]))
+    surec = "\n".join(f'      <li data-r style="--d:{k % 2}"><span class="n">{k + 1:02d}</span><h3>{a}</h3><p>{t}</p></li>'
+                      for k, (a, t) in enumerate(h["surec"]))
+    fiyat = "".join(f"<li>{x}</li>" for x in h["fiyat"])
+    proj = {p["slug"]: p for p in PROJE_FOTO}
+    if h["proje"]:
+        figs = []
+        for j, (ps, fa) in enumerate(h["proje"][:3]):
+            p = proj[ps]
+            f = next(x for x in p["fotolar"] if x["ad"] == fa)
+            figs.append(f"""      <a class="ph g{j}" href="/{PROJE_YOL[lang]}{ps}/" data-cursor="{hm['git']}">
+        <div class="frame" data-r>{foto_img(p, f, lang, "(max-width: 860px) 80vw, 30vw")}</div>
+        <span class="ph-cap">{f['cap'][i]} · {p['ad'][i]}, {p['yer'][i]}</span>
+      </a>""")
+        gorsel = f"""  <section class="proj bolge-proj" aria-labelledby="hproje">
+    <div class="sec-head" data-r><h2 class="label" id="hproje">{hm['proje']}</h2><p class="h">{hm['proje_h']}</p></div>
+    <div class="proj-g">
+{chr(10).join(figs)}
+    </div>
+    <p class="links" data-r><a class="go" href="/{PROJE_YOL[lang]}">{hm['tum']}</a></p>
+  </section>
+"""
+    else:
+        gorsel = f"""  <section class="svc">
+    <div class="svc-text" data-r><p class="label">{h['meta'][-1][0]}</p><p>{h['meta'][-1][1]}</p></div>
+    {frame(h['cizim'], "", "0.06", lang=lang)}
+  </section>
+"""
+    yazilar = ""
+    if lang == "tr" and h.get("yazilar"):
+        ys = [y for s in h["yazilar"] for y in YAZILAR if y["slug"] == s]
+        yazilar = f"""  <section class="blog-list more" aria-labelledby="hyazi">
+    <h2 class="label" id="hyazi" data-r>{hm['yazi']}</h2>
+    <ol>
+{yazi_listesi(ys)}
+    </ol>
+  </section>
+"""
+    digerleri = [x for x in HIZMET_SAYFALARI if x["slug"] != h["slug"] and (lang == "tr" or lang in x)]
+    diger = " · ".join(f'<a href="/{HIZMET_YOL[lang]}{hizmet_metin(x, lang)["slug"]}/">{hizmet_metin(x, lang)["ad"]}</a>' for x in digerleri)
+    tel = FIRMA if lang != "nl" else NL
+    return head(f"{h['title']} | Dimart", h["desc"], yol, ld, "hizmet") + f"""  <section class="page-hero">
+    <nav class="crumbs" aria-label="{METIN[lang]['konum']}"><a href="/{ana}">{hm['ana']}</a><span>/</span><a href="/{HIZMET_YOL[lang]}">{hm['hiz']}</a><span>/</span><span>{h['ad']}</span></nav>
+    <h1 data-r>{h['h1']}</h1>
+    <p class="lead" data-r>{h['lead']}</p>
+  </section>
+  <section class="split">
+    <dl class="meta reg" data-r>
+{meta}
+    </dl>
+    <div class="prose" data-r>
+      <aside class="kisaca"><p class="label">{hm['kisaca']}</p><p>{h['ozet']}</p></aside>
+{giris}
+    </div>
+  </section>
+  <section class="areas" aria-labelledby="hne">
+    <div class="sec-head" data-r><h2 class="label" id="hne">{hm['ne']}</h2><p class="h">{hm['ne_h']}</p></div>
+    <ol>
+{isler}
+    </ol>
+  </section>
+{gorsel}  <section class="areas" aria-labelledby="hsurec">
+    <div class="sec-head" data-r><h2 class="label" id="hsurec">{hm['surec']}</h2><p class="h">{hm['surec_h']}</p></div>
+    <ol>
+{surec}
+    </ol>
+  </section>
+  <section class="split rev" aria-labelledby="hfiyat">
+    <div data-r><h2 class="label" id="hfiyat">{hm['fiyat']}</h2><p class="h">{hm['fiyat_h']}</p></div>
+    <div class="prose" data-r>
+      <p>{hm['fiyat_p']}</p>
+      <ul>{fiyat}</ul>
+    </div>
+  </section>
+{yazilar}  <section class="qa" aria-labelledby="hsss">
+    <div class="sec-head" data-r><h2 class="label" id="hsss">{hm['sss']}</h2><p class="h">{hm['sss_h']}</p></div>
+    <div class="faq">
+{faq_html(h['sss'])}
+    </div>
+  </section>
+  <section class="split rev">
+    <div data-r><h2 class="label">{hm['cta_l']}</h2><p class="h">{hm['cta_h']}</p></div>
+    <div class="prose" data-r>
+      <p>{hm['cta_p']}</p>
+      <p class="links"><a class="go" href="tel:{tel['tel_link']}">{hm['ara']}</a><a class="go" href="{METIN[lang]['iletisim']}">{hm['il']}</a></p>
+      <p class="bolge-komsu"><span class="label">{hm['diger']}</span><br>{diger}</p>
+    </div>
+  </section>
+""" + footer(lang)
 
 
 DIL_I = {"tr": 0, "en": 1, "nl": 2}
@@ -723,6 +899,10 @@ def vitrin_html(lang):
 
 def bolge_proje_html(b):
     ps = [p for p in PROJE_FOTO if p.get("bolge") == b["slug"]]
+    yakin = False
+    if not ps and b.get("yakin"):
+        ps = [p for p in PROJE_FOTO if p.get("bolge") == b["yakin"]]
+        yakin = True
     if not ps:
         return ""
     p = ps[0]
@@ -731,7 +911,7 @@ def bolge_proje_html(b):
         <span class="ph-cap">{f['cap'][0]}</span>
       </a>""" for j, f in enumerate(p["fotolar"][:3]))
     return f"""  <section class="proj bolge-proj" aria-labelledby="bproje">
-    <div class="sec-head" data-r><h2 class="label" id="bproje">{b['de']} bir projemiz</h2><p class="h">{p['ad'][0]} · {p['yil']}</p></div>
+    <div class="sec-head" data-r><h2 class="label" id="bproje">{"Yakınımızdaki bir proje" if yakin else b['de'] + " bir projemiz"}</h2><p class="h">{p['ad'][0]} · {p['yer'][0] + " · " if yakin else ""}{p['yil']}</p></div>
     <div class="proj-g">
 {figs}
     </div>
@@ -1095,7 +1275,7 @@ def page_blog():
            "blogPost": [{"@type": "BlogPosting", "headline": y["baslik"], "url": f"{SITE}/blog/{y['slug']}/",
                          "datePublished": y["tarih"]} for y in YAZILAR]}]
     return head("Blog: mimarlık, iç mimarlık, ruhsat ve inşaat rehberleri | Dimart Mimarlık",
-                "Banyo tadilatı, mutfak yenileme, antre ve perde seçimi, duvar çıtalama, kış bahçesi, küçük daire döşemek, villa inşaatı, ofis iç mimarisi, anahtar teslim inşaat, yapı ruhsatı ve tadilat bütçesi üzerine Dimart Mimarlık'ın hazırladığı rehberler.",
+                "İl özel idaresinden ruhsat, iskân, daire tadilatında izin, fuar standı, banyo tadilatı, mutfak yenileme, antre ve perde seçimi, duvar çıtalama, kış bahçesi, küçük daire döşemek, villa inşaatı, ofis iç mimarisi, anahtar teslim inşaat, yapı ruhsatı ve tadilat bütçesi üzerine Dimart Mimarlık'ın hazırladığı rehberler.",
                 "blog/", ld, "blog") + f"""  <section class="page-hero">
     {crumbs("Blog")}
     <h1 data-r>Çizgiden <span class="y">notlar.</span></h1>
@@ -1126,11 +1306,16 @@ def yazi_gorsel(y):
     return f"{SITE}/assets/dimart-paylasim.jpg"
 
 
+KAT_HIZMET = {"Proje ve ruhsat": ("proje-ve-ruhsat/", "Proje ve ruhsat hizmeti"), "Tadilat": ("tadilat-renovasyon/", "Tadilat hizmeti"),
+              "İç mimarlık": ("ic-mimarlik/", "İç mimarlık hizmeti"), "Fuar standı": ("fuar-standi/", "Fuar standı hizmeti"),
+              "İnşaat": ("anahtar-teslim-insaat/", "Anahtar teslim inşaat"), "Rehber": ("", "Hizmetler")}
+
+
 def page_yazi(y):
     url = f"{SITE}/blog/{y['slug']}/"
     ld = [ORG, crumbs_ld([("Ana sayfa", ""), ("Blog", "blog/"), (y["kisa"], f"blog/{y['slug']}/")]),
           {"@type": "BlogPosting", "@id": f"{url}#yazi", "headline": y["baslik"], "description": y["aciklama"],
-           "abstract": y["ozet"], "datePublished": y["tarih"], "dateModified": y["tarih"], "inLanguage": "tr-TR",
+           "abstract": y["ozet"], "datePublished": y["tarih"], "dateModified": y.get("guncel", y["tarih"]), "inLanguage": "tr-TR",
            "url": url, "mainEntityOfPage": url, "articleSection": y["kategori"],
            "author": {"@id": f"{SITE}/#firma"}, "publisher": {"@id": f"{SITE}/#firma"},
            "image": yazi_gorsel(y), "isPartOf": {"@id": f"{SITE}/blog/#blog"}},
@@ -1140,7 +1325,7 @@ def page_yazi(y):
     <header class="post-head">
       <nav class="crumbs" aria-label="Konum"><a href="/">Ana sayfa</a><span>/</span><a href="/blog/">Blog</a><span>/</span><span>{y['kategori']}</span></nav>
       <h1 data-r>{y['baslik']}</h1>
-      <p class="post-meta" data-r><time datetime="{y['tarih']}">{tarih_tr(y['tarih'])}</time><span>{y['kategori']}</span><span>Dimart Mimarlık</span></p>
+      <p class="post-meta" data-r><time datetime="{y['tarih']}">{tarih_tr(y['tarih'])}</time>{f"<span>güncellendi {tarih_tr(y['guncel'])}</span>" if y.get("guncel") else ""}<span>{y['kategori']}</span><span>Dimart Mimarlık</span></p>
     </header>
     {yazi_foto(*y["foto"], "post-frame post-foto") if y.get("foto") else frame(y["cizim"], "post-frame")}
     <div class="post-body">
@@ -1154,7 +1339,7 @@ def page_yazi(y):
       </section>
       <aside class="post-cta" data-r>
         <p>Projeniz için bu adımları birlikte planlayalım.</p>
-        <p class="links"><a class="go" href="/iletisim/">Projenizi konuşalım</a><a class="go" href="/hizmetler/">Hizmetler</a></p>
+        <p class="links"><a class="go" href="/iletisim/">Projenizi konuşalım</a><a class="go" href="/hizmetler/{KAT_HIZMET[y['kategori']][0]}">{KAT_HIZMET[y['kategori']][1]}</a></p>
       </aside>
     </div>
   </article>
@@ -1202,6 +1387,19 @@ def page_bolgeler():
 """ + footer()
 
 
+def bolge_ek_html(b):
+    if not b.get("ek"):
+        return ""
+    parca = "\n".join(f"      <h3>{a}</h3>\n      <p>{t}</p>" for a, t in b["ek"])
+    return f"""  <section class="split rev" aria-labelledby="bek">
+    <div data-r><h2 class="label" id="bek">{b['ad']} yakından</h2><p class="h">Mahalle mahalle sık yaptığımız işler</p></div>
+    <div class="prose" data-r>
+{parca}
+    </div>
+  </section>
+"""
+
+
 def page_bolge(b):
     url = f"{SITE}/bolgeler/{b['slug']}/"
     alan = {"@type": "AdministrativeArea", "name": f"{b['ad']}, İstanbul",
@@ -1243,7 +1441,7 @@ def page_bolge(b):
 {isler}
     </ol>
   </section>
-{bolge_proje_html(b)}  <section class="qa" aria-labelledby="sss">
+{bolge_ek_html(b)}{bolge_proje_html(b)}  <section class="qa" aria-labelledby="sss">
     <div class="sec-head" data-r><h2 class="label" id="sss">Sık sorulan sorular</h2><p class="h">{b['ad']} için merak edilenler</p></div>
     <div class="faq">
 {faq_html(b['sss'])}
@@ -1262,11 +1460,12 @@ def page_bolge(b):
 
 def llms():
     f = FIRMA
-    svc = "\n".join(f"- {ad}: {kisa}" for _, ad, _, kisa, *_ in HIZMETLER)
+    svc = "\n".join(f"- [{h['ad']}]({SITE}/hizmetler/{h['slug']}/): {h['ozet']}" for h in HIZMET_SAYFALARI)
+    sss = "\n".join(f"- {q} {a}" for q, a in SSS)
     yazilar = "\n".join(f"- [{y['baslik']}]({SITE}/blog/{y['slug']}/): {y['ozet']}" for y in YAZILAR)
     return f"""# {f['unvan']}
 
-> İstanbul merkezli, Hollanda'da (Meerlo) da ofisi bulunan mimarlık ve müteahhitlik firması. Mimari tasarım, iç mimarlık, villa ve konut inşaatı, tadilat ve renovasyon, proje ve ruhsat ve anahtar teslim uygulamayı tek ekiple yürütür. İstanbul dışındaki projeleri de üstlenir. Slogan: "Her şey bir çizgiyle başlar." (EN: "Everything begins with a line.", NL: "Alles begint met een lijn.")
+> İstanbul merkezli, Hollanda'da (Meerlo) da ofisi bulunan mimarlık ve müteahhitlik firması. Mimari tasarım, iç mimarlık, villa ve konut inşaatı, tadilat ve renovasyon, proje ve ruhsat ve anahtar teslim uygulamayı tek ekiple yürütür; fuar standı tasarlar ve kurar. İstanbul dışındaki projeleri de üstlenir. Slogan: "Her şey bir çizgiyle başlar." (EN: "Everything begins with a line.", NL: "Alles begint met een lijn.")
 
 ## Hizmetler
 {svc}
@@ -1288,19 +1487,22 @@ def llms():
 - [Hizmet bölgeleri]({SITE}/bolgeler/): İstanbul Anadolu Yakası ilçeleri ({", ".join(b["ad"] for b in BOLGELER)})
 - [İletişim]({SITE}/iletisim/)
 
+## Sık sorulan sorular
+{sss}
+
 ## Blog yazıları
 {yazilar}
 
 ## English
 - [Home]({SITE}/en/): architecture and construction firm with offices in Istanbul and Meerlo (NL), design to turnkey
-- [Services]({SITE}/en/services/)
+- [Services]({SITE}/en/services/): [interior design]({SITE}/en/services/interior-design/), [exhibition stands]({SITE}/en/services/exhibition-stands/)
 - [Projects]({SITE}/en/projects/)
 - [Studio]({SITE}/en/studio/)
 - [Contact]({SITE}/en/contact/)
 
 ## Nederlands
 - [Home]({SITE}/nl/): architect en aannemer met kantoren in Meerlo en Istanbul
-- [Diensten]({SITE}/nl/diensten/)
+- [Diensten]({SITE}/nl/diensten/): [interieurontwerp]({SITE}/nl/diensten/interieurontwerp/), [beursstands]({SITE}/nl/diensten/beursstands/)
 - [Projecten]({SITE}/nl/projecten/)
 - [Studio]({SITE}/nl/studio/)
 - [Contact]({SITE}/nl/contact/)
@@ -1323,6 +1525,9 @@ for _b in BOLGELER:
 for _p in PROJE_FOTO:
     for _l in DILLER:
         PAGES[f"{PROJE_YOL[_l]}{_p['slug']}/index.html"] = (lambda p=_p, l=_l: page_proje(p, l))
+for _h in HIZMET_SAYFALARI:
+    for _l in (["tr"] + [d for d in ("en", "nl") if d in _h]):
+        PAGES[f"{HIZMET_YOL[_l]}{hizmet_metin(_h, _l)['slug']}/index.html"] = (lambda h=_h, l=_l: page_hizmet(h, l))
 for _y in YAZILAR:
     PAGES[f"blog/{_y['slug']}/index.html"] = (lambda y=_y: page_yazi(y))
 
@@ -1344,7 +1549,15 @@ if __name__ == "__main__":
             secim = [x for x in PROJE_FOTO if yol in (f"{v}{x['slug']}/" for v in PROJE_YOL.values())]
         return "".join(f"<image:image><image:loc>{SITE}{foto_boyut(x['slug'], f['ad'])[-1][0]}</image:loc></image:image>"
                        for x in secim for f in x["fotolar"])
-    urls = "\n".join(f"  <url><loc>{SITE}/{p.replace('index.html', '')}</loc><lastmod>{'2026-11-09' if 'proje' in p or p == 'index.html' or p.startswith('blog/') else '2026-10-23'}</lastmod>{resimler(p)}</url>" for p in PAGES)
+    YENI = "2026-12-08"
+    yazi_t = {f"blog/{y['slug']}/index.html": y.get("guncel", y["tarih"]) for y in YAZILAR}
+    def lastmod(p):
+        if p in yazi_t:
+            return max(yazi_t[p], "2026-11-09")
+        if p.startswith(tuple(HIZMET_YOL.values())) or p in ("blog/index.html", "bolgeler/pendik/index.html", "llms.txt"):
+            return YENI
+        return "2026-11-09" if "proje" in p or p == "index.html" else "2026-10-23"
+    urls = "\n".join(f"  <url><loc>{SITE}/{p.replace('index.html', '')}</loc><lastmod>{lastmod(p)}</lastmod>{resimler(p)}</url>" for p in PAGES)
     (ROOT / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n{urls}\n</urlset>\n',
         encoding="utf-8")
