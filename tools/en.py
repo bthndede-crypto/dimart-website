@@ -179,7 +179,7 @@ def page_services():
     <p class="lead" data-r>Architectural design, interior design, drawings and permits, construction and turnkey delivery with our Istanbul-based team. We take on the stage you need, or the whole process.</p>
   </section>
 {blocks}
-  <section class="areas" aria-labelledby="areas">
+{b.hizmet_sayfa_listesi("en")}  <section class="areas" aria-labelledby="areas">
     <div class="sec-head" data-r><h2 class="label" id="areas">What we do most</h2><p class="h">Typical projects</p></div>
     <ol>
 {areas}

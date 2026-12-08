@@ -6,6 +6,256 @@ Yeni yazı eklemek için listeye bir sözlük ekleyip `python3 tools/build.py` �
 
 YAZILAR = [
     {
+        "slug": "il-ozel-idaresinden-yapi-ruhsati",
+        "baslik": "İl özel idaresinden yapı ruhsatı nasıl alınır? Köyde ve belediye sınırı dışında ev yapmak",
+        "kisa": "İl özel idaresinden ruhsat",
+        "aciklama": "Belediye ve mücavir alan sınırı dışında, köyde ya da tarlada ev yapmak için ruhsat kimden alınır, hangi belgeler gerekir, köy yerleşik alanında ruhsat aranır mı? İmar Kanunu'na göre adım adım.",
+        "tarih": "2026-12-08",
+        "kategori": "Proje ve ruhsat",
+        "cizim": "proje-ve-ruhsat",
+        "ozet": "Belediye ve mücavir alan sınırları dışında yapı ruhsatını valilik adına il özel idaresi verir; başvuru tapu, mimari, statik, elektrik ve tesisat projeleriyle yapılır ve eksiksizse en geç 30 gün içinde sonuçlanmalıdır. Köy yerleşik alanında ve civarında yapılan konutlar için ruhsat aranmaz, ama projelerin valilikçe onaylanıp muhtarlığa bildirilmesi zorunludur. İstanbul gibi büyükşehirlerde il özel idaresi yoktur; ruhsatı ilçe belediyesi verir.",
+        "govde": """
+<h2>Ruhsatı kim verir?</h2>
+<p>3194 sayılı İmar Kanunu'na göre kanun kapsamındaki bütün yapılar için belediyeden ya da valilikten yapı ruhsatı alınması zorunludur. Parsel belediye ve mücavir alan sınırları içindeyse ruhsatı belediye verir. Bu sınırların dışında, yani pek çok köyde ve kırsal alanda, ruhsat işlemlerini valilik adına il özel idaresi yürütür.</p>
+<p>Önemli bir istisna var: İstanbul, Kocaeli, Bursa gibi büyükşehirlerde il özel idaresi bulunmaz; büyükşehir belediyesinin sınırı il sınırıdır ve ruhsatı ilçe belediyesi verir. Yalova gibi büyükşehir olmayan illerde ise köylerdeki başvurular il özel idaresine yapılır. Bu yüzden ilk soru, parselin hangi idarenin sınırında kaldığıdır.</p>
+
+<h2>Köy yerleşik alanında ruhsat gerekir mi?</h2>
+<p>İmar Kanunu'nun 27. maddesine göre belediye ve mücavir alanlar dışında, köylerin yerleşik alanlarında ve civarında yapılacak konutlar ile imar planı gerektirmeyen tarım ve hayvancılık yapıları için yapı ruhsatı aranmaz. Ancak bu muafiyet "proje yok" demek değildir:</p>
+<ul>
+<li>Etüt ve projelerin valilikçe onaylanması ve ardından muhtarlığa bildirilmesi zorunludur.</li>
+<li>Yapı yöresel dokuya, mimari özelliklere ve fen, sanat ve sağlık kurallarına uygun olmalıdır.</li>
+<li>Projelerin sorumluluğu, müellifi olan mimar ve mühendislere aittir.</li>
+</ul>
+<p>Köy yerleşik alanının dışında kalan bir tarlada ya da arazide ise durum farklıdır: konut için de, tarım ve hayvancılık yapıları için de ruhsat alınarak inşa etmek gerekir. Yerleşik alan sınırını il genel meclisi belirler; parselinizin bu sınırın içinde mi dışında mı olduğunu ilgili idareden yazılı olarak öğrenmenizi öneririz.</p>
+
+<h2>Başvuru için gereken belgeler</h2>
+<p>Kanunun 22. maddesi dilekçeye eklenecek temel belgeleri sayar: tapu (istisnai hâllerde tapu yerine geçen belge), mimari proje, statik proje, elektrik ve tesisat projeleri ile hesapları ve röperli kroki. Uygulamada idareler buna ek olarak şunları da ister:</p>
+<ul>
+<li>İmar durumu ya da plansız alanlarda yapılaşma koşullarını gösteren yazı.</li>
+<li>Zemin ve temel etüdü raporu.</li>
+<li>Yapı denetim kapsamındaki yapılarda yapı denetim kuruluşu sözleşmesi.</li>
+<li>Yol bağlantısı, su ve atık su çözümüne ilişkin belgeler (fosseptik gibi).</li>
+<li>Harç ve ücret dekontları.</li>
+</ul>
+<p>Liste idareye ve yapı türüne göre değişir; dosyayı hazırlamadan önce başvuracağınız il özel idaresinin imar biriminden güncel listeyi almak, sonradan eksik tamamlamakla geçecek haftaları kurtarır.</p>
+
+<h2>Süre: kanun ne diyor?</h2>
+<p>İdare, ruhsat ve eklerini inceler; eksik ya da yanlış yoksa başvuru tarihinden itibaren en geç 30 gün içinde ruhsatı verir. Eksik varsa 15 gün içinde hepsini yazıyla bildirir; eksikler giderildikten sonra ruhsat en geç 15 gün içinde verilmelidir. Yani süreyi en çok, dosyanın ilk seferde ne kadar eksiksiz olduğu belirler.</p>
+
+<h2>Adım adım</h2>
+<ol>
+<li>Parselin hangi idarenin sınırında olduğunu ve köy yerleşik alanı içinde mi dışında mı kaldığını öğrenin.</li>
+<li>Yapılaşma koşullarını (taban alanı, kat sayısı, çekme mesafeleri, yol bağlantısı) yazılı olarak alın.</li>
+<li>Zemin etüdünü yaptırın; statik proje bu rapora göre hazırlanır.</li>
+<li>Mimari, statik, elektrik ve mekanik projeleri aynı plan üzerinden, birbirini tutacak şekilde hazırlatın.</li>
+<li>Dosyayı teslim edin; eksik bildirimi gelirse aynı dosya üzerinden tamamlayın.</li>
+<li>Ruhsat ya da onay alındıktan sonra inşaata başlayın; ruhsat ve ekleri şantiyede bulundurulmalıdır.</li>
+<li>Yapı bitince yapı kullanma izni (iskân) için başvurun.</li>
+</ol>
+
+<h2>Sık yapılan hatalar</h2>
+<ul>
+<li><strong>"Köyde ruhsat gerekmez" deyip proje yaptırmamak.</strong> Yerleşik alanda bile valilik onaylı proje ve muhtarlık bildirimi şarttır.</li>
+<li><strong>Tarladaki her yapıyı muaf sanmak.</strong> Yerleşik alan dışında konut ve tarım yapıları ruhsata tabidir.</li>
+<li><strong>Hisseli tapuda diğer maliklerin muvafakatini almamak.</strong> Paylı mülkiyette başvuru öncesi bu konu netleşmelidir.</li>
+<li><strong>Projeyi zemin etüdünden önce bitirmek.</strong> Zemin sonucu temeli, temel de planı değiştirebilir.</li>
+</ul>
+
+<p class="not">Bu yazı genel bilgilendirme amaçlıdır; 3194 sayılı İmar Kanunu'nun 21, 22, 27 ve 30. maddelerine dayanır. Uygulama il ve idareye göre değişebilir; parseliniz için güncel durumu ilgili idareden ya da bizden teyit edin.</p>
+""",
+        "sss": [
+            ("Köyde ev yapmak için ruhsat gerekir mi?",
+             "Belediye ve mücavir alan dışındaki köylerin yerleşik alanında ve civarında yapılan konutlar için ruhsat aranmaz; ancak projelerin valilikçe onaylanması ve muhtarlığa bildirilmesi zorunludur. Köy yerleşik alanı dışında ise ruhsat gerekir."),
+            ("İl özel idaresi ruhsatı kaç günde verir?",
+             "Kanuna göre eksiksiz bir başvuru en geç 30 gün içinde sonuçlanmalıdır. Eksik varsa idare 15 gün içinde bildirir; eksikler giderildikten sonra ruhsat en geç 15 gün içinde verilir."),
+            ("İstanbul'da il özel idaresi var mı?",
+             "Hayır. İstanbul büyükşehirdir ve büyükşehir belediyesinin sınırı il sınırıdır; köy statüsü kalkmış yerler de dahil ruhsatı ilçe belediyesi verir."),
+            ("Tarlaya ev yapılabilir mi?",
+             "Tarlanın köy yerleşik alanı içinde ya da dışında olmasına ve yapılaşma koşullarına bağlıdır. Yerleşik alan dışında konut için ruhsat gerekir; önce ilgili idareden parselin koşullarını yazılı olarak öğrenin."),
+        ],
+    },
+    {
+        "slug": "iskan-nasil-alinir",
+        "baslik": "İskân (yapı kullanma izin belgesi) nasıl alınır? Gerekli belgeler, süre ve sık sorunlar",
+        "kisa": "İskân nasıl alınır",
+        "aciklama": "Yapı kullanma izin belgesi (iskân) nedir, ne zaman ve kimden alınır, başvuruda hangi belgeler istenir, idare kaç günde cevap vermek zorundadır, iskânsız yapıda ne olur?",
+        "tarih": "2026-12-08",
+        "kategori": "Proje ve ruhsat",
+        "cizim": "insaat-anahtar-teslim",
+        "ozet": "İskân, yani yapı kullanma izin belgesi, yapının ruhsat ve eklerine uygun tamamlandığını gösterir ve ruhsatı veren belediyeden ya da valilikten alınır. İmar Kanunu'na göre idare başvuruyu en geç 30 gün içinde sonuçlandırmak zorundadır; aksi hâlde izin verilmiş sayılır. Kullanma izni alınmayan yapılar izin alınıncaya kadar elektrik, su ve kanalizasyon hizmetlerinden yararlandırılmaz.",
+        "govde": """
+<h2>İskân nedir?</h2>
+<p>Gündelik dilde "iskân" denen belge, resmî adıyla yapı kullanma izin belgesidir. İnşaat bittiğinde yapının ruhsat ve eklerine uygun yapıldığını ve kullanılmasında fen bakımından sakınca olmadığını gösterir. İmar Kanunu'na göre inşaatın bitme günü, kullanma izninin verildiği tarihtir.</p>
+
+<h2>Kimden ve ne zaman alınır?</h2>
+<p>İskân, inşaat ruhsatını veren idareden alınır: belediye sınırları içinde belediyeden, dışında valilikten (il özel idaresi). Yapı tamamen bittiğinde tamamı için, bazı bölümleri kullanılabilir hâle geldiyse yalnızca o bölümler için başvurulabilir. Köy yerleşik alanında ruhsatsız yapılabilen yapılar için de ilgili idareden kullanma izni alınması gerekir.</p>
+<p>Kanuna göre idare başvuruyu en geç 30 gün içinde sonuçlandırmak zorundadır; bu süre sonunda sonuçlandırılmazsa yapının ya da biten kısmının kullanılmasına izin verilmiş sayılır. Ancak bu izin, yapı sahibini ruhsata aykırılıktan doğan sorumluluktan ve vergi, harç yükümlülüklerinden kurtarmaz.</p>
+
+<h2>Başvuruda genellikle istenen belgeler</h2>
+<p>Liste idareye ve yapının türüne göre değişir. Uygulamada çoğu idarenin istediği belgeler şunlardır:</p>
+<ul>
+<li>Başvuru dilekçesi ve yapı ruhsatı.</li>
+<li>Yapı denetim kapsamındaki yapılarda yapı denetim kuruluşunun iş bitirme ile ilgili belge ve raporları.</li>
+<li>Sosyal Güvenlik Kurumu'ndan ilişiksizlik belgesi (otomatik tescilli inşaatlarda bu belge elektronik ortamda da alınabiliyor).</li>
+<li>Enerji kimlik belgesi.</li>
+<li>Asansörlü binalarda asansör tescil belgesi; gerekli yapılarda itfaiye ve sığınak raporları.</li>
+<li>Yapının cephe fotoğrafları, numarataj ve harç, ücret dekontları.</li>
+</ul>
+<p>Dosyayı başvurmadan önce ilgili idarenin güncel listesiyle karşılaştırmak, eksik yüzünden başa dönmeyi önler.</p>
+
+<h2>İskânsız yapıda ne olur?</h2>
+<p>İmar Kanunu'nun 31. maddesine göre kullanma izni alınmayan yapılar, izin alınıncaya kadar elektrik, su ve kanalizasyon hizmetlerinden ve tesislerinden yararlandırılmaz; kullanma izni alan bağımsız bölümler ise yararlanır. Uygulamada kat mülkiyetine geçiş, satış ve kredi işlemlerinde de iskân sorulur. Bu yüzden iskân, inşaatın son ama atlanmaması gereken adımıdır.</p>
+
+<h2>İskânı geciktiren en sık sebepler</h2>
+<ul>
+<li><strong>Projeye aykırı uygulama:</strong> şantiyede değişen bir duvar, kapatılan bir balkon ya da eklenen bir çıkma tadilat projesi gerektirir.</li>
+<li><strong>Eksik belge:</strong> özellikle enerji kimlik belgesi ve asansör tescili gibi son aşamada hazırlanan belgeler.</li>
+<li><strong>Borç ve ilişiksizlik:</strong> SGK ya da vergi ilişiksizliği çıkmadan dosya tamamlanmaz.</li>
+<li><strong>Çevre düzeni:</strong> otopark, kaldırım ve bahçe düzenlemesi bitmeden teslim edilmeyen işler.</li>
+</ul>
+<p>İskân dosyasını inşaatın son aylarında hazırlamaya başlamanızı öneririz; böylece yapı bittiğinde belge eksiği yüzünden beklemezsiniz.</p>
+
+<p class="not">Bu yazı genel bilgilendirme amaçlıdır; 3194 sayılı İmar Kanunu'nun 30 ve 31. maddelerine dayanır. Belge listesi idareye göre değişebilir; güncel durumu ilgili belediyeden ya da bizden teyit edin.</p>
+""",
+        "sss": [
+            ("İskân kaç günde çıkar?",
+             "İmar Kanunu'na göre idare başvuruyu en geç 30 gün içinde sonuçlandırmak zorundadır. Bu süre içinde sonuçlandırılmazsa yapının kullanılmasına izin verilmiş sayılır."),
+            ("İskân olmadan elektrik ve su bağlanır mı?",
+             "Kanuna göre kullanma izni alınmayan yapılar, izin alınıncaya kadar elektrik, su ve kanalizasyon hizmetlerinden yararlandırılmaz. İzin alan bağımsız bölümler ise yararlanabilir."),
+            ("Binanın bir kısmı için iskân alınabilir mi?",
+             "Evet. Kanun, kısmen kullanılması mümkün olan ve tamamlanan kısımlar için de kullanma izni alınmasına imkân verir."),
+            ("İskânı kim alır?",
+             "Başvuru mal sahibi adına yapılır. Pratikte yüklenici firma ve yapı denetim kuruluşu belgeleri hazırlar ve süreci takip eder."),
+        ],
+    },
+    {
+        "slug": "fuar-standi-nasil-hazirlanir",
+        "baslik": "Fuar standı nasıl hazırlanır? Ölçü, çift katlı stant, takvim ve bütçe",
+        "kisa": "Fuar standı",
+        "aciklama": "Fuar standı hazırlarken stant ölçüsü ve konumu, ahşap mı modüler mi, çift katlı stant, grafik ve aydınlatma, takvim ve bütçeyi belirleyen kalemler. 2026'da İstanbul fuarlarında kurduğumuz beş stanttan notlar.",
+        "tarih": "2026-12-08",
+        "kategori": "Fuar standı",
+        "cizim": "fuar-standi",
+        "ozet": "İyi bir fuar standı; koridordan üç saniyede ne sattığını anlatan bir yüz, ürünü öne çıkaran ışık, karşılama tezgahı ve görüşme için sakin bir alandan oluşur. Hazırlığa fuardan en az 6–8 hafta önce başlamak gerekir; çift katlı ve özel ahşap stantlarda bu süre daha uzundur. Bütçeyi en çok stant alanı, tek ya da çift katlı olması, özel ahşap ya da modüler sistem seçimi ve grafik yüzey miktarı belirler.",
+        "govde": """
+<h2>1. Önce hedef ve ölçü</h2>
+<p>Stant tasarımına başlamadan iki soru netleşmeli: fuarda ne istiyorsunuz (yeni ürün tanıtmak, bayi bulmak, mevcut müşterilerle görüşmek) ve kaç metrekare, hangi konumda bir yeriniz var? Sıra stantta tek yüz, köşe stantta iki yüz, ada stantta dört yüz açıktır; tasarım bu yüzlere göre kurulur.</p>
+<p>2026 sonbaharında İstanbul'daki fuarlarda kurduğumuz stantlar 24 m² ile 144 m² arasındaydı. 24 m²'lik bir stantta ürün duvarı, küçük bir karşılama tezgahı ve iki kişilik bir görüşme masası rahat sığar; 56 m² ve üzerinde ayrı bir oturma alanı ve depo eklenebilir; 144 m²'lik çift katlı bir stantta ise üst kat toplantı ve misafir ağırlama için kullanılabilir.</p>
+
+<h2>2. Ahşap mı, modüler mi?</h2>
+<ul>
+<li><strong>Özel ahşap stant:</strong> markaya özel form, renk ve detay; etkileyici ama üretim süresi uzun ve genellikle tek kullanımlık.</li>
+<li><strong>Modüler stant:</strong> alüminyum profil ve panel sistemleri; hızlı kurulur, tekrar kullanılabilir, birden fazla fuara katılan firmalar için ekonomik.</li>
+<li><strong>Karma çözüm:</strong> modüler iskelet üzerine ahşap tezgah, raf ve kaplamalar; çoğu zaman bütçe ile etki arasındaki en iyi denge.</li>
+</ul>
+
+<h2>3. Çift katlı stant ne zaman mantıklı?</h2>
+<p>Alan büyükse ve fuarda çok sayıda görüşme yapılacaksa, üst kat zemindeki teşhir alanını boşaltır ve görüşmeler için sakin bir yer açar. Ancak çift katlı stantlar fuar organizasyonunun ayrı onayına tabidir; statik hesap, merdiven ve korkuluk detayları ile yük bilgileri istenir. Bu yüzden takvime en az iki hafta daha eklemek gerekir.</p>
+
+<h2>4. Grafik, ışık ve akış</h2>
+<ul>
+<li><strong>Tek mesaj:</strong> koridordan görünen yüzeyde marka adı ve tek bir ana mesaj; ayrıntılar içeride.</li>
+<li><strong>Ürünü aydınlatın:</strong> fuar salonlarının genel ışığı düz ve soğuktur; ürün raflarına yönlendirilmiş spotlar ve LED şeritler fark yaratır.</li>
+<li><strong>Açık giriş:</strong> tezgahı girişin önüne değil yanına koymak, ziyaretçinin içeri adım atmasını kolaylaştırır.</li>
+<li><strong>Depo ve arka alan:</strong> küçük de olsa kilitli bir depo; katalog, ikram ve kişisel eşyalar için.</li>
+</ul>
+
+<h2>5. Takvim</h2>
+<ol>
+<li><strong>8 hafta önce:</strong> brif, ölçü ve konum; tasarıma başlanır.</li>
+<li><strong>6 hafta önce:</strong> 3B tasarım onayı; fuar organizasyonunun istediği teknik çizimler gönderilir.</li>
+<li><strong>4 hafta önce:</strong> üretim başlar; grafik dosyaları netleşir.</li>
+<li><strong>1–2 hafta önce:</strong> baskılar, mobilya ve elektrik malzemesi hazır olur.</li>
+<li><strong>Kurulum günleri:</strong> fuar alanında montaj, ışık ve son kontroller.</li>
+<li><strong>Fuar bitişi:</strong> söküm ve alanın teslimi.</li>
+</ol>
+
+<h2>6. Bütçeyi belirleyen kalemler</h2>
+<ul>
+<li>Stant alanı (m²) ve tek ya da çift katlı olması.</li>
+<li>Özel ahşap ya da modüler sistem seçimi.</li>
+<li>Grafik ve baskı yüzeylerinin miktarı ve malzemesi.</li>
+<li>Ekranlar, aydınlatma ve özel teşhir üniteleri.</li>
+<li>Standın ya da parçalarının sonraki fuarlarda tekrar kullanılıp kullanılmayacağı.</li>
+</ul>
+<p>Fuar organizasyonuna ödenen alan kirası, elektrik bağlantısı ve fuar hizmet bedelleri genellikle stant yapım bütçesinden ayrıdır; teklifleri karşılaştırırken bunu göz önünde bulundurun.</p>
+""",
+        "sss": [
+            ("Fuar standı ne kadar önceden hazırlanmalı?",
+             "En az 6–8 hafta önce. Çift katlı ve özel ahşap stantlarda tasarım onayı ve üretim daha uzun sürdüğü için bu süreyi uzatmak gerekir."),
+            ("Fuar standı fiyatını ne belirler?",
+             "Stant alanı, tek ya da çift katlı olması, özel ahşap ya da modüler sistem seçimi, grafik ve baskı yüzeyleri, ekran ve aydınlatma gibi kalemler belirler."),
+            ("Küçük bir stant etkileyici olabilir mi?",
+             "Evet. 24 m²'lik bir stantta bile güçlü bir ana yüzey, iyi yönlendirilmiş ışık ve açık bir giriş ziyaretçiyi içeri çeker. Az ama doğru seçilmiş ürün, kalabalık bir teşhirden daha etkilidir."),
+            ("Stant fuar bitince ne oluyor?",
+             "Söküp alanı teslim ediyoruz. Modüler parçalar ve yeniden kullanılabilir elemanlar sonraki fuarlar için saklanabilir."),
+        ],
+    },
+    {
+        "slug": "daire-tadilati-izin-gerekir-mi",
+        "baslik": "Daire tadilatı için izin gerekir mi? Belediye, yönetim ve kat malikleri",
+        "kisa": "Tadilat izni",
+        "aciklama": "Daire tadilatında hangi işler ruhsat gerektirmez, hangileri belediye izni ve proje ister, ortak alanlarda ve dış cephede kat maliklerinin beşte dört yazılı rızası ne zaman gerekir? İmar Kanunu ve Kat Mülkiyeti Kanunu'na göre.",
+        "tarih": "2026-12-08",
+        "kategori": "Tadilat",
+        "cizim": "ic-mimarlik",
+        "foto": ("atasehir", "atasehir-ogrenci-evi"),
+        "ozet": "İmar Kanunu'na göre sıva, boya, badana, doğrama, döşeme ve tavan kaplamaları, elektrik ve sıhhi tesisat tamirleri gibi taşıyıcı sisteme dokunmayan işler ruhsata tabi değildir. Duvar kaldırmak ya da taşıyıcı elemana dokunmak, dış cepheyi veya projeyi değiştirmek ise izin ve tadilat projesi gerektirir. Kat Mülkiyeti Kanunu'na göre ortak yerlerde inşaat ve onarım için kat maliklerinin beşte dördünün yazılı rızası gerekir; hiçbir kat maliki kendi dairesinde anayapıya zarar verecek değişiklik yapamaz.",
+        "govde": """
+<h2>Ruhsat gerektirmeyen işler</h2>
+<p>3194 sayılı İmar Kanunu'nun 21. maddesi, ruhsat alınmış yapılarda yapılacak değişikliklerin de yeniden ruhsata bağlı olduğunu söyler; ama ardından şu işleri açıkça ruhsattan muaf tutar:</p>
+<ul>
+<li>Derz, iç ve dış sıva, boya ve badana.</li>
+<li>Oluk ve dere işleri.</li>
+<li>Doğrama (kapı ve pencere), döşeme ve tavan kaplamaları.</li>
+<li>Elektrik ve sıhhi tesisat tamirleri.</li>
+<li>Çatı onarımı ve kiremit aktarılması.</li>
+<li>Belediyelerin imar yönetmeliklerinde belirtilen, taşıyıcı unsuru etkilemeyen diğer tadilat ve tamiratlar.</li>
+</ul>
+<p>Yani mutfak ve banyo yenileme, parke ve seramik değişimi, boya, alçı ve asma tavan, tesisat ve elektrik yenileme gibi tipik daire tadilatları için belediyeden ruhsat almak gerekmez. Dış cephe boya ve kaplamasının rengini ve malzemesini ise belediye belirleyebilir.</p>
+
+<h2>İzin ve proje gerektiren işler</h2>
+<ul>
+<li>Kolon, kiriş, perde duvar ya da döşeme gibi taşıyıcı elemanlara dokunan her iş.</li>
+<li>Projede olmayan bir duvarı kaldırmak ya da yeni bir duvar örmek (duvarın taşıyıcı olup olmadığı mutlaka bir mühendisçe kontrol edilmelidir).</li>
+<li>Balkon kapatma, pencere boşluğu büyütme, cepheye çıkma ekleme gibi cephe değişiklikleri.</li>
+<li>İki daireyi birleştirmek ya da bir daireyi ikiye bölmek, kullanım amacını değiştirmek.</li>
+</ul>
+<p>Bu işlerde belediyeye tadilat projesiyle başvurulur; çoğu durumda Kat Mülkiyeti Kanunu'na göre kat maliklerinin rızası da gerekir.</p>
+
+<h2>Kat malikleri ve yönetim: kimin onayı gerekir?</h2>
+<p>634 sayılı Kat Mülkiyeti Kanunu'nun 19. maddesi iki kuralı birlikte koyar:</p>
+<ul>
+<li><strong>Kendi dairenizde:</strong> hiçbir kat maliki, bağımsız bölümünde anayapıya zarar verecek onarım, tesis ya da değişiklik yapamaz.</li>
+<li><strong>Ortak yerlerde:</strong> çatı, cephe, merdiven, bahçe, otopark gibi ortak yerlerde inşaat, onarım ve tesis için kat maliklerinin beşte dördünün yazılı rızası gerekir. Dış cephenin farklı renkte boyanması da bu kapsamdadır.</li>
+</ul>
+<p>Mimari projede esaslı bir değişiklik söz konusuysa yargı kararları çoğu durumda oy birliği aramaktadır. Belediyenin onay vermesi, kat maliklerinin rızası eksikse işi kendiliğinden geçerli kılmaz.</p>
+
+<h2>Yönetim planı ve komşuluk</h2>
+<p>Ruhsat gerektirmeyen bir tadilat için bile apartman yönetimine önceden haber vermek gerekir. Çoğu yönetim planı gürültülü işler için çalışma saatleri, moloz çıkışı, asansör kullanımı ve ortak alanların korunması konusunda kurallar içerir. Biz tadilata başlamadan yönetime takvim ve iletişim bilgisi bırakıyor, asansörü ve merdivenleri koruma malzemesiyle kaplıyoruz.</p>
+
+<h2>Kısa kontrol listesi</h2>
+<ol>
+<li>Yapılacak işler taşıyıcı sisteme, cepheye ya da ortak alana dokunuyor mu?</li>
+<li>Dokunuyorsa: mühendis görüşü, tadilat projesi ve belediye başvurusu.</li>
+<li>Ortak alan ya da cephe söz konusuysa: kat maliklerinin beşte dördünün yazılı rızası.</li>
+<li>Her durumda: yönetime bilgi, çalışma saatleri ve moloz planı.</li>
+</ol>
+
+<p class="not">Bu yazı genel bilgilendirme amaçlıdır; 3194 sayılı İmar Kanunu'nun 21. maddesine ve 634 sayılı Kat Mülkiyeti Kanunu'nun 19. maddesine dayanır. Belediyelerin imar yönetmelikleri farklı olabilir; somut durum için belediyenizden ya da bir hukukçudan görüş alın.</p>
+""",
+        "sss": [
+            ("Mutfak ve banyo tadilatı için belediye izni gerekir mi?",
+             "Taşıyıcı sisteme ve cepheye dokunmuyorsa gerekmez. İmar Kanunu'na göre döşeme ve tavan kaplamaları, elektrik ve sıhhi tesisat tamirleri ruhsata tabi değildir."),
+            ("Dairemde duvar kaldırabilir miyim?",
+             "Önce duvarın taşıyıcı olup olmadığını bir mühendise kontrol ettirin. Taşıyıcı elemana dokunmak ve projeyi değiştirmek izin ve tadilat projesi gerektirir; anayapıya zarar verecek değişiklik yapılamaz."),
+            ("Balkon kapatmak için ne gerekir?",
+             "Balkon kapatma cepheyi değiştirdiği için genellikle kat maliklerinin rızası ve belediyeden izin gerekir. Uygulama belediyeye göre değişir; başlamadan önce belediyenize danışın."),
+            ("Tadilat için komşuların imzası gerekir mi?",
+             "Sadece kendi dairenizde ve ruhsat gerektirmeyen işler için gerekmez; ama yönetime haber vermek ve yönetim planındaki kurallara uymak gerekir. Ortak yerlerde iş yapılacaksa beşte dört yazılı rıza aranır."),
+        ],
+    },
+    {
         "slug": "banyo-tadilati-nasil-yapilir",
         "baslik": "Banyo tadilatı nasıl yapılır? Adım adım süreç, su yalıtımı ve malzeme seçimi",
         "kisa": "Banyo tadilatı",
@@ -514,10 +764,12 @@ YAZILAR = [
         "tarih": "2026-10-21",
         "kategori": "Proje ve ruhsat",
         "cizim": "proje-ve-ruhsat",
-        "ozet": "Türkiye'de yeni bir yapıya ya da taşıyıcı sistemi etkileyen bir değişikliğe başlamadan önce yapı ruhsatı alınması gerekir. Ruhsat, belediye sınırları içinde belediyeden, dışında ise il özel idaresinden alınır. Başvuru; tapu, imar durumu, onaylı projeler, zemin etüdü ve yapı denetim sözleşmesi gibi belgelerle yapılır. İş bitince yapı kullanma izin belgesi (iskân) alınır.",
+        "guncel": "2026-12-08",
+        "ozet": "Türkiye'de yeni bir yapıya ya da taşıyıcı sistemi etkileyen bir değişikliğe başlamadan önce yapı ruhsatı alınması gerekir. Ruhsat, belediye ve mücavir alan sınırları içinde belediyeden, dışında ise valilik adına il özel idaresinden alınır; İstanbul gibi büyükşehirlerde il özel idaresi yoktur, ruhsatı ilçe belediyesi verir. Başvuru; tapu, imar durumu, onaylı projeler, zemin etüdü ve yapı denetim sözleşmesi gibi belgelerle yapılır. İş bitince yapı kullanma izin belgesi (iskân) alınır.",
         "govde": """
 <h2>Yapı ruhsatı nedir, kim verir?</h2>
-<p>Yapı ruhsatı, bir yapının imar planına, yönetmeliklere ve onaylı projelerine uygun inşa edileceğini gösteren izindir. Dayanağı 3194 sayılı İmar Kanunu ve Planlı Alanlar İmar Yönetmeliği'dir. Belediye ve mücavir alan sınırları içinde ilgili belediye, bu sınırların dışında il özel idaresi ruhsatı verir. Kanuna göre eksiksiz başvurular 30 gün içinde sonuçlandırılır; pratikte süre, projenin büyüklüğüne ve idarenin iş yüküne göre değişebilir.</p>
+<p>Yapı ruhsatı, bir yapının imar planına, yönetmeliklere ve onaylı projelerine uygun inşa edileceğini gösteren izindir. Dayanağı 3194 sayılı İmar Kanunu ve Planlı Alanlar İmar Yönetmeliği'dir. Belediye ve mücavir alan sınırları içinde ilgili belediye, bu sınırların dışında valilik adına il özel idaresi ruhsatı verir. İstanbul, Kocaeli gibi büyükşehirlerde il özel idaresi bulunmaz; ruhsatı ilçe belediyesi verir. Köyde ya da belediye sınırı dışında yapacağınız bir ev için <a href="/blog/il-ozel-idaresinden-yapi-ruhsati/">il özel idaresinden yapı ruhsatı rehberimize</a> bakın.</p>
+<p>İmar Kanunu'nun 22. maddesine göre eksiksiz bir başvuru en geç 30 gün içinde sonuçlandırılır. Eksik ya da yanlış varsa idare 15 gün içinde bunların hepsini yazıyla bildirir; eksikler giderildikten sonra ruhsat en geç 15 gün içinde verilir. Pratikte süreyi en çok dosyanın ilk seferde ne kadar eksiksiz olduğu belirler.</p>
 
 <h2>Başvurudan önce: imar durumu</h2>
 <p>İlk iş, parselin imar durumunu öğrenmektir. İmar durumu belgesi; yapılaşma koşullarını, çekme mesafelerini, emsal ve kat yüksekliği gibi sınırları gösterir. Tasarım bu sınırlar içinde yapılır. Birçok belediye bu bilgiyi e-imar sistemleri üzerinden de paylaşır.</p>
@@ -542,8 +794,10 @@ YAZILAR = [
 <li>Ruhsat alındıktan sonra yer teslimi yapılır ve şantiye kurulur.</li>
 <li>Temel, taşıyıcı sistem ve kat aşamalarında denetimler yapılır.</li>
 <li>Projeden farklı bir uygulama gerekirse tadilat projesi hazırlanıp onaylatılır.</li>
-<li>İş bitince yapı kullanma izin belgesi (iskân) için başvurulur. İskân olmadan abonelik ve tapu işlemlerinde sorun yaşanabilir.</li>
+<li>İş bitince yapı kullanma izin belgesi (iskân) için başvurulur. İskân olmadan abonelik ve tapu işlemlerinde sorun yaşanabilir; ayrıntılar <a href="/blog/iskan-nasil-alinir/">iskân rehberimizde</a>.</li>
 </ol>
+
+<p>Ruhsat dosyasını ve proje koordinasyonunu bizim üstlenmemizi isterseniz <a href="/hizmetler/proje-ve-ruhsat/">proje ve ruhsat hizmetimize</a> göz atın. Ruhsat gerektirmeyen iç tadilatlar için <a href="/blog/daire-tadilati-izin-gerekir-mi/">daire tadilatında izin</a> yazımız yol gösterir.</p>
 
 <p class="not">Bu yazı genel bilgilendirme amaçlıdır. Mevzuat ve belediyelerin uygulamaları değişebilir; projeniz için güncel listeyi ilgili idareden ya da bizden teyit edin.</p>
 """,

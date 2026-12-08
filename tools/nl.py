@@ -182,7 +182,7 @@ def page_diensten():
     <p class="lead" data-r>Architectonisch ontwerp, interieurontwerp, tekeningen en vergunningen, bouw en sleutelklare oplevering met onze teams in Meerlo en Istanbul. We nemen de fase op ons die u nodig hebt, of het hele traject.</p>
   </section>
 {blocks}
-  <section class="areas" aria-labelledby="gebieden">
+{b.hizmet_sayfa_listesi("nl")}  <section class="areas" aria-labelledby="gebieden">
     <div class="sec-head" data-r><h2 class="label" id="gebieden">Wat we het meest doen</h2><p class="h">Typische projecten</p></div>
     <ol>
 {gebieden}
