@@ -132,7 +132,7 @@ YAZILAR = [
         "slug": "fuar-standi-nasil-hazirlanir",
         "baslik": "Fuar standı nasıl hazırlanır? Ölçü, çift katlı stant, takvim ve bütçe",
         "kisa": "Fuar standı",
-        "aciklama": "Fuar standı hazırlarken stant ölçüsü ve konumu, ahşap mı modüler mi, çift katlı stant, grafik ve aydınlatma, takvim ve bütçeyi belirleyen kalemler. 2026'da İstanbul fuarlarında kurduğumuz beş stanttan notlar.",
+        "aciklama": "Fuar standı hazırlarken stant ölçüsü ve konumu, ahşap mı modüler mi, çift katlı stant, grafik ve aydınlatma, takvim ve bütçeyi belirleyen kalemler. Eylül–Aralık 2026'da Türkiye ve Avrupa'da kurduğumuz 1.625 m² stanttan notlar.",
         "tarih": "2026-12-08",
         "kategori": "Fuar standı",
         "cizim": "fuar-standi",
@@ -140,7 +140,7 @@ YAZILAR = [
         "govde": """
 <h2>1. Önce hedef ve ölçü</h2>
 <p>Stant tasarımına başlamadan iki soru netleşmeli: fuarda ne istiyorsunuz (yeni ürün tanıtmak, bayi bulmak, mevcut müşterilerle görüşmek) ve kaç metrekare, hangi konumda bir yeriniz var? Sıra stantta tek yüz, köşe stantta iki yüz, ada stantta dört yüz açıktır; tasarım bu yüzlere göre kurulur.</p>
-<p>2026 sonbaharında İstanbul'daki fuarlarda kurduğumuz stantlar 24 m² ile 144 m² arasındaydı. 24 m²'lik bir stantta ürün duvarı, küçük bir karşılama tezgahı ve iki kişilik bir görüşme masası rahat sığar; 56 m² ve üzerinde ayrı bir oturma alanı ve depo eklenebilir; 144 m²'lik çift katlı bir stantta ise üst kat toplantı ve misafir ağırlama için kullanılabilir.</p>
+<p>Eylül–Aralık 2026 arasında Türkiye ve Avrupa'daki fuarlarda toplam 1.625 m² stant kurduk: Avrupa'da 1.300 m², İstanbul'da 325 m². İstanbul'daki beş stant 24 m² ile 144 m² arasındaydı. 24 m²'lik bir stantta ürün duvarı, küçük bir karşılama tezgahı ve iki kişilik bir görüşme masası rahat sığar; 56 m² ve üzerinde ayrı bir oturma alanı ve depo eklenebilir; 144 m²'lik çift katlı bir stantta ise üst kat toplantı ve misafir ağırlama için kullanılabilir.</p>
 
 <h2>2. Ahşap mı, modüler mi?</h2>
 <ul>

@@ -632,7 +632,7 @@ EK_HIZMETLER = [
      ["Komple daire yenileme", "Banyo tadilatı", "Mutfak yenileme", "Tesisat ve elektrik", "Zemin, duvar ve tavan", "Kapı ve doğrama"], "ic-mimarlik"),
     ("FUA", "Fuar standı", "fuar-standi",
      "Ahşap, modüler ve çift katlı fuar standı tasarımı ve yapımı.",
-     "Fuar standını bir yapı gibi ele alırız: plan, cephe, ışık ve malzeme. Tasarımı yapan ekip standı atölyede hazırlar, fuar alanında kurar ve fuar bitince söker. 2026 sonbaharında İstanbul fuarlarında 24 m² ile 144 m² arasında beş stant kurduk; biri 144 m² çift katlıydı.",
+     "Fuar standını bir yapı gibi ele alırız: plan, cephe, ışık ve malzeme. Tasarımı yapan ekip standı atölyede hazırlar, fuar alanında kurar ve fuar bitince söker. Eylül–Aralık 2026 arasında Türkiye ve Avrupa'daki fuarlarda toplam 1.625 m² stant kurduk: Avrupa'da 1.300 m², İstanbul'da 325 m².",
      ["Stant tasarımı ve 3B", "Çift katlı stant", "Ahşap ve modüler üretim", "Grafik ve baskı", "Aydınlatma", "Kurulum ve söküm"], "fuar-standi"),
 ]
 
