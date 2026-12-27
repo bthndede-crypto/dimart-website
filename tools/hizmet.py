@@ -78,7 +78,7 @@ HIZMET_SAYFALARI = [
             "fiyat": ["Floor area and number of rooms", "Whether plumbing and electrics are renewed", "Amount of custom joinery", "Material class (floors, tiles, worktops)", "Design only, or design and fit-out"],
             "sss": [("Can I order the design only?", "Yes. We deliver construction drawings and a material list your own builders can work from, and can visit the site for checks."),
                     ("How is the fee set?", "By floor area, scope, the amount of custom furniture and the material class. After a site visit we send an itemised proposal."),
-                    ("I live in the Netherlands. Can you manage a project in Türkiye for me?", "Yes. We have an office in Meerlo (NL). We meet you there or online, and run the site in Türkiye with photo and video updates.")],
+                    ("I live in the Netherlands. Can you manage a project in Türkiye for me?", "Yes. We have an office in the Netherlands. We meet you there or online, and run the site in Türkiye with photo and video updates.")],
         },
         "nl": {
             "slug": "interieurontwerp",
@@ -268,7 +268,7 @@ HIZMET_SAYFALARI = [
             "fiyat": ["Stand area and single or double deck", "Custom wood or modular system", "Amount of printed graphics", "Screens, lighting and display units", "Whether the stand will be reused"],
             "sss": [("How early should we start?", "At least 6–8 weeks before the fair for design, approval, production and printing; longer for double-deck stands."),
                     ("Do you build double-deck stands?", "Yes. In 2026 we built a 144 m² double-deck stand at Foodist Istanbul."),
-                    ("Do you work at fairs in the Netherlands and Europe?", "Yes. From September to December 2026 we built 1,300 m² of stands at fairs in Europe, supported by our office in Meerlo (NL). Send us the fair, dates and stand size.")],
+                    ("Do you work at fairs in the Netherlands and Europe?", "Yes. From September to December 2026 we built 1,300 m² of stands at fairs in Europe, supported by our office in the Netherlands. Send us the fair, dates and stand size.")],
         },
         "nl": {
             "slug": "beursstands",

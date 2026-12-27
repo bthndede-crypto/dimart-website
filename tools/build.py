@@ -171,7 +171,7 @@ SSS = [
     ("Dimart Mimarlık hangi hizmetleri veriyor?",
      "Mimari tasarım, iç mimarlık, proje ve ruhsat süreçleri, inşaat ve anahtar teslim uygulama. Tasarımdan teslime kadar tüm süreci tek ekip yürütür."),
     ("Dimart Mimarlık nerede?",
-     "Ofislerimiz İstanbul'da ve Hollanda'nın Meerlo kentindedir. Açık adresler ve yol tarifi için İletişim sayfasına bakabilirsiniz; keşif ve şantiye yönetimi için projenin bulunduğu yere geliyoruz."),
+     "Ofislerimiz Türkiye'de (İstanbul) ve Hollanda'dadır. Açık adresler ve yol tarifi için İletişim sayfasına bakabilirsiniz; keşif ve şantiye yönetimi için projenin bulunduğu yere geliyoruz."),
     ("Villa ve müstakil ev inşaatı yapıyor musunuz?",
      "Evet. Villa ve müstakil ev projelerinde tasarımdan ruhsata, kaba inşaattan ince işlere kadar tüm süreci anahtar teslim olarak üstleniyoruz."),
     ("Ev ve daire tadilatı yapıyor musunuz?",
@@ -543,7 +543,7 @@ def page_home():
     <div class="hero-text" data-r>
       <p class="label">Mimarlık &amp; müteahhitlik · Türkiye · Hollanda</p>
       <h1>Tasarımdan anahtar teslime <span class="y">tek çizgi.</span></h1>
-      <p class="lead">Dimart, İstanbul ve Hollanda'daki (Meerlo) ekipleriyle villa, konut, ofis ve ticari mekânları tasarlar, projelendirir ve inşa eder. Çizimi yapan ekip şantiyeyi de yönetir; siz tek muhatapla çalışırsınız.</p>
+      <p class="lead">Dimart, Türkiye ve Hollanda'daki ekipleriyle villa, konut, ofis ve ticari mekânları tasarlar, projelendirir ve inşa eder. Çizimi yapan ekip şantiyeyi de yönetir; siz tek muhatapla çalışırsınız.</p>
       <p class="links"><a class="go" href="/iletisim/">Projenizi konuşalım</a><a class="go" href="/hizmetler/">Hizmetler</a></p>
     </div>
     <p class="cue" aria-hidden="true">kaydırın</p>
@@ -600,7 +600,7 @@ def page_studyo():
                 "studyo/", ld, "studyo") + f"""  <section class="page-hero">
     {crumbs("Stüdyo")}
     <h1 data-r>Çizen de, <span class="y">inşa eden de biziz.</span></h1>
-    <p class="lead" data-r>Dimart Mimarlık ve Müteahhitlik, mimari tasarım, iç mimarlık ve inşaatı tek ekipte birleştiren, İstanbul merkezli ve Hollanda'nın Meerlo kentinde de ofisi bulunan bir mimarlık ve müteahhitlik stüdyosudur.</p>
+    <p class="lead" data-r>Dimart Mimarlık ve Müteahhitlik, mimari tasarım, iç mimarlık ve inşaatı tek ekipte birleştiren, İstanbul merkezli ve Hollanda'da da ofisi bulunan bir mimarlık ve müteahhitlik stüdyosudur.</p>
   </section>
   <section class="split">
     {frame("ic-mimarlik", "", "0.05")}
@@ -617,7 +617,7 @@ def page_studyo():
       <div><dt>İstanbul ofisi</dt><dd>{f['adres']}, {f['pk']} {f['ilce']} / {f['il']}</dd></div>
       <div><dt>Hollanda ofisi</dt><dd>{NL['adres']}, {NL['pk']} {NL['il']}, Hollanda</dd></div>
       <div><dt>yapı türleri</dt><dd>Villa, müstakil ev, konut, ofis, ticari ve turizm yapıları</dd></div>
-      <div><dt>çalışma biçimi</dt><dd>Keşif ve şantiye yönetimi yerinde, tasarım ve koordinasyon İstanbul ve Meerlo ofislerinde</dd></div>
+      <div><dt>çalışma biçimi</dt><dd>Keşif ve şantiye yönetimi yerinde, tasarım ve koordinasyon Türkiye ve Hollanda ofislerinde</dd></div>
     </dl>
   </section>
 """ + footer()
@@ -1098,7 +1098,7 @@ def page_iletisim():
     ld = [ORG, crumbs_ld([("Ana sayfa", ""), ("İletişim", "iletisim/")]),
           {"@type": "ContactPage", "url": f"{SITE}/iletisim/", "about": {"@id": f"{SITE}/#firma"}}]
     f = FIRMA
-    return head("İletişim | Dimart Mimarlık, İstanbul ve Meerlo (Hollanda)",
+    return head("İletişim | Dimart Mimarlık, Türkiye ve Hollanda",
                 f"Dimart Mimarlık iletişim: {f['tel']}, {NL['tel']}, {f['eposta']}. İstanbul ofisi {f['adres']}, {f['ilce']} / {f['il']}; Hollanda ofisi {NL['adres']}, {NL['pk']} {NL['il']}.",
                 "iletisim/", ld, "iletisim") + f"""  <section class="page-hero">
     {crumbs("İletişim")}
@@ -1477,7 +1477,7 @@ def llms():
     yazilar = "\n".join(f"- [{y['baslik']}]({SITE}/blog/{y['slug']}/): {y['ozet']}" for y in YAZILAR)
     return f"""# {f['unvan']}
 
-> İstanbul merkezli, Hollanda'da (Meerlo) da ofisi bulunan mimarlık ve müteahhitlik firması. Mimari tasarım, iç mimarlık, villa ve konut inşaatı, tadilat ve renovasyon, proje ve ruhsat ve anahtar teslim uygulamayı tek ekiple yürütür; fuar standı tasarlar ve kurar. İstanbul dışındaki projeleri de üstlenir. Slogan: "Her şey bir çizgiyle başlar." (EN: "Everything begins with a line.", NL: "Alles begint met een lijn.")
+> İstanbul merkezli, Hollanda'da da ofisi bulunan mimarlık ve müteahhitlik firması. Mimari tasarım, iç mimarlık, villa ve konut inşaatı, tadilat ve renovasyon, proje ve ruhsat ve anahtar teslim uygulamayı tek ekiple yürütür; fuar standı tasarlar ve kurar. İstanbul dışındaki projeleri de üstlenir. Slogan: "Her şey bir çizgiyle başlar." (EN: "Everything begins with a line.", NL: "Alles begint met een lijn.")
 
 ## Hizmetler
 {svc}
@@ -1489,7 +1489,7 @@ def llms():
 - E-posta: {f['eposta']}
 - Web: {SITE}/
 - Instagram: {INSTAGRAM}
-- Ofisler: İstanbul (merkez) ve Meerlo, Hollanda
+- Ofisler: İstanbul (merkez) ve Hollanda
 
 ## Sayfalar
 - [Stüdyo]({SITE}/studyo/): yaklaşım ve çalışma bölgesi
@@ -1506,7 +1506,7 @@ def llms():
 {yazilar}
 
 ## English
-- [Home]({SITE}/en/): architecture and construction firm with offices in Istanbul and Meerlo (NL), design to turnkey
+- [Home]({SITE}/en/): architecture and construction firm with offices in Türkiye and the Netherlands, design to turnkey
 - [Services]({SITE}/en/services/): [interior design]({SITE}/en/services/interior-design/), [exhibition stands]({SITE}/en/services/exhibition-stands/)
 - [Projects]({SITE}/en/projects/)
 - [Studio]({SITE}/en/studio/)
