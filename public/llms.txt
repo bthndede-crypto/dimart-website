@@ -1,6 +1,6 @@
 # Dimart Mimarlık ve Müteahhitlik A.Ş.
 
-> İstanbul merkezli, Hollanda'da (Meerlo) da ofisi bulunan mimarlık ve müteahhitlik firması. Mimari tasarım, iç mimarlık, villa ve konut inşaatı, tadilat ve renovasyon, proje ve ruhsat ve anahtar teslim uygulamayı tek ekiple yürütür; fuar standı tasarlar ve kurar. İstanbul dışındaki projeleri de üstlenir. Slogan: "Her şey bir çizgiyle başlar." (EN: "Everything begins with a line.", NL: "Alles begint met een lijn.")
+> İstanbul merkezli, Hollanda'da da ofisi bulunan mimarlık ve müteahhitlik firması. Mimari tasarım, iç mimarlık, villa ve konut inşaatı, tadilat ve renovasyon, proje ve ruhsat ve anahtar teslim uygulamayı tek ekiple yürütür; fuar standı tasarlar ve kurar. İstanbul dışındaki projeleri de üstlenir. Slogan: "Her şey bir çizgiyle başlar." (EN: "Everything begins with a line.", NL: "Alles begint met een lijn.")
 
 ## Hizmetler
 - [İç mimarlık](https://dimartmimarlik.com/hizmetler/ic-mimarlik/): Dimart Mimarlık İstanbul'da iç mimari tasarım ve uygulama yapar: mekân planı, özel mobilya, aydınlatma, malzeme ve renk seçimi ile uygulama projesi hazırlanır, iş kendi ekibimizle teslim edilir. Süreç yerinde keşifle başlar; plan ve 3B görsellerle karar verilir, ardından takvim ve bütçeyle uygulamaya geçilir. Sadece tasarım hizmeti de alınabilir.
@@ -17,7 +17,7 @@
 - E-posta: info@dimartmimarlik.com
 - Web: https://dimartmimarlik.com/
 - Instagram: https://www.instagram.com/dimart.mimarlik/
-- Ofisler: İstanbul (merkez) ve Meerlo, Hollanda
+- Ofisler: İstanbul (merkez) ve Hollanda
 
 ## Sayfalar
 - [Stüdyo](https://dimartmimarlik.com/studyo/): yaklaşım ve çalışma bölgesi
@@ -29,7 +29,7 @@
 
 ## Sık sorulan sorular
 - Dimart Mimarlık hangi hizmetleri veriyor? Mimari tasarım, iç mimarlık, proje ve ruhsat süreçleri, inşaat ve anahtar teslim uygulama. Tasarımdan teslime kadar tüm süreci tek ekip yürütür.
-- Dimart Mimarlık nerede? Ofislerimiz İstanbul'da ve Hollanda'nın Meerlo kentindedir. Açık adresler ve yol tarifi için İletişim sayfasına bakabilirsiniz; keşif ve şantiye yönetimi için projenin bulunduğu yere geliyoruz.
+- Dimart Mimarlık nerede? Ofislerimiz Türkiye'de (İstanbul) ve Hollanda'dadır. Açık adresler ve yol tarifi için İletişim sayfasına bakabilirsiniz; keşif ve şantiye yönetimi için projenin bulunduğu yere geliyoruz.
 - Villa ve müstakil ev inşaatı yapıyor musunuz? Evet. Villa ve müstakil ev projelerinde tasarımdan ruhsata, kaba inşaattan ince işlere kadar tüm süreci anahtar teslim olarak üstleniyoruz.
 - Ev ve daire tadilatı yapıyor musunuz? Evet. Komple daire yenileme, mutfak ve banyo yenileme ile tesisat ve zemin yenileme gibi tadilat ve renovasyon işlerini proje ve bütçe planıyla yürütüyoruz.
 - Sadece iç mimarlık hizmeti alabilir miyim? Evet. İç mimari tasarım ve uygulama projesini ayrı bir hizmet olarak da veriyoruz; isterseniz uygulamayı da kendi ekibimizle yaparız.
@@ -58,7 +58,7 @@
 - [Tadilat ve renovasyon bütçesi nasıl hazırlanır? Maliyeti belirleyen 8 kalem](https://dimartmimarlik.com/blog/tadilat-butcesi-nasil-hazirlanir/): Tadilat bütçesini en çok söküm ve altyapı (tesisat, elektrik), ıslak hacimler, zemin kaplamaları, doğramalar, özel imalat mobilyalar ve işçilik belirler. Sağlıklı bir bütçe için önce kapsam ve malzeme listesi yazılı hale getirilmeli, teklifler aynı liste üzerinden karşılaştırılmalı ve yüzde 10 ile 15 arası beklenmedik gider payı ayrılmalıdır.
 
 ## English
-- [Home](https://dimartmimarlik.com/en/): architecture and construction firm with offices in Istanbul and Meerlo (NL), design to turnkey
+- [Home](https://dimartmimarlik.com/en/): architecture and construction firm with offices in Türkiye and the Netherlands, design to turnkey
 - [Services](https://dimartmimarlik.com/en/services/): [interior design](https://dimartmimarlik.com/en/services/interior-design/), [exhibition stands](https://dimartmimarlik.com/en/services/exhibition-stands/)
 - [Projects](https://dimartmimarlik.com/en/projects/)
 - [Studio](https://dimartmimarlik.com/en/studio/)
